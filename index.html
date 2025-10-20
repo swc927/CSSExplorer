@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSS Explorer by SWC</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>CSS Explorer <span class="by">by SWC</span></h1>
+      <p class="tagline">Paste CSS. Learn line by line. See it live. Level up.</p>
+    </header>
+
+    <main class="grid">
+      <section class="panel paste">
+        <h2>1 Paste your CSS</h2>
+        <textarea id="cssInput" placeholder="/* Try me */
+.box { 
+  color: oklch(60% 0.2 340);
+  background: linear-gradient(135deg, #2af598, #009efd);
+  border: 2px solid currentColor;
+  display: grid;
+  place-items: center;
+  width: 320px;
+  height: 160px;
+  transition: transform 300ms ease;
+}
+.box:hover { transform: scale(1.04); }"></textarea>
+        <div class="controls-row">
+          <button id="analyseBtn" class="btn">Analyse</button>
+          <button id="nextBtn" class="btn" disabled>Next</button>
+          <button id="prevBtn" class="btn" disabled>Back</button>
+          <button id="ttsBtn" class="btn" disabled>Play voice</button>
+          <select id="langSelect" title="Explanation language">
+            <option value="en">English</option>
+            <option value="zh">中文</option>
+            <option value="ms">Bahasa Melayu</option>
+            <option value="ta">தமிழ்</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="ja">日本語</option>
+          </select>
+          <select id="voiceSelect" title="Voice"></select>
+        </div>
+        <p class="hint">Tip: You can also click any property chip in the right panel to test alternative values instantly.</p>
+      </section>
+
+      <section class="panel explain">
+        <h2>2 Line by line explanation</h2>
+        <div id="progress"></div>
+        <div id="explainBox" class="explainBox">
+          <div class="lineHeader">
+            <code id="currentLine">No line yet</code>
+            <span id="statusPill" class="pill">Pending</span>
+          </div>
+          <div id="explainText" class="explainText">Paste CSS and press Analyse</div>
+          <div id="suggestions" class="suggestions"></div>
+        </div>
+      </section>
+
+      <section class="panel preview">
+        <h2>3 Live preview</h2>
+        <div class="controls-row">
+          <label>Pick a base colour
+            <input type="color" id="baseColor" value="#00d1ff" />
+          </label>
+          <label>Sample HTML
+            <select id="sampleSelect">
+              <option value="card">Card</option>
+              <option value="button">Button</option>
+              <option value="article">Article</option>
+              <option value="grid">Grid</option>
+            </select>
+          </label>
+          <button id="resetPreview" class="btn">Reset</button>
+        </div>
+        <iframe id="liveFrame" title="Live CSS Preview" sandbox="allow-scripts allow-same-origin"></iframe>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Sources for definitions: MDN and W3C. Open the GitHub README for links.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
